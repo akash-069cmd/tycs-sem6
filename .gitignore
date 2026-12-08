@@ -1,0 +1,32 @@
+# --- Python Specific ---
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+python_env/
+
+# --- VS Code Specific ---
+# Editor settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# --- Data & Files ---
+# Excel files (uncomment the line below if you DO NOT want to track your data)
+# *.xlsx
+
+# OS generated files
+.DS_Store
+Thumbs.db
