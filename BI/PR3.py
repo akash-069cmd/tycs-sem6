@@ -1,29 +1,62 @@
+
+# Perform Online Analytical Processing (OLAP)
+
 import pandas as pd
 
-# Read employee data from CSV
-df = pd.read_csv("employee_data.csv")
+df = pd.read_csv('BI/employee_data.csv')
 
-print("ORIGINAL EMPLOYEE DATA")
-print(df)
+# Display Employee Data
+# print(df)
 
-# GROUP BY: total salary in each department
-print("\\nTOTAL SALARY BY DEPARTMENT")
-dept_salary = df.groupby("Department")["Salary"].sum()
-print(dept_salary)
+# Create DataFrame Copy
+# df_copy = df.copy()
 
-# GROUP BY: average salary by gender
-print("\\nAVERAGE SALARY BY GENDER")
-gender_salary = df.groupby("Gender")["Salary"].mean()
-print(gender_salary)
 
-# PIVOT TABLE: department-wise salary by gender
-print("\\nPIVOT TABLE: DEPARTMENT vs GENDER")
-pivot = pd.pivot_table(
-    df,
-    values="Salary",
-    index="Department",
-    columns="Gender",
-    aggfunc="mean",
-    fill_value=0
+# Employee Count Department Wise
+# df_copy = df.groupby('Department')['Name'].count().reset_index()
+# print(df_copy)
+
+
+# Maximum Salary Branch Wise
+# df_copy = df.groupby('Branch')['Salary'].max().reset_index()
+# print(df_copy)
+
+
+# Department and Branch Wise Employee Count
+# df_copy = df.groupby(['Department', 'Branch'])['Name'].count().reset_index()
+# print(df_copy)
+
+
+# Pivot Table
+
+# Branch Wise Department Employee Count
+pivot1 = df.pivot_table(
+    index='Branch',
+    values='Name',
+    columns='Department',
+    aggfunc='count'
 )
-print(pivot)
+
+# Branch Wise Maximum Salary Department Wise
+pivot2 = df.pivot_table(
+    index='Branch',
+    values='Salary',
+    columns='Department',
+    aggfunc='max'
+)
+
+# Branch Wise Gender Employee Count
+pivot3 = df.pivot_table(
+    index='Branch',
+    values='Name',
+    columns='Gender',
+    aggfunc='count'
+)
+
+# Calculate Gender Ratio
+pivot3['Pivot Gender Ratio'] = pivot3['Male'] / pivot3['Female']
+
+print(pivot3)
+
+# print(pivot1)
+# print(pivot2)
